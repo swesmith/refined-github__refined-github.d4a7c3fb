@@ -1,0 +1,34 @@
+:root {
+	--rgh-limit-color: var(--rgh-red, fuchsia);
+}
+
+/* Limit width of commit title to 72 characters */
+.rgh-suggest-commit-title-limit :is(#merge_title_field, #commit-summary-input) {
+	box-sizing: content-box; /* Exclude padding/border from `width`; No need to mess with `calc` */
+	width: 72ch;
+
+	/* Like 100%, except it works with content-box and it feels like -webkit-1999 */
+	max-width: -webkit-fill-available;
+	max-width: -moz-available;
+	max-width: intrinsic;
+}
+
+#commit-summary-input,
+#merge_title_field,
+#pull_request_title,
+#issue_title {
+	&.rgh-title-over-limit {
+		border-color: var(--rgh-limit-color);
+		background-color: color-mix(
+			in srgb,
+			var(--rgh-limit-color) 3%,
+			transparent
+		);
+
+		&:focus {
+			box-shadow:
+				inset 0 1px 2px rgb(35 27 27 / 7.5%),
+				0 0 0 0.2em color-mix(in srgb, var(--rgh-limit-color) 30%, transparent);
+		}
+	}
+}
