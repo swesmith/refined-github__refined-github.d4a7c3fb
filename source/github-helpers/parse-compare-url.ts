@@ -26,7 +26,7 @@ export default function parseCompareUrl(pathname: string): Comparison | undefine
 	const headParts = heads.split(':');
 	const headBranch = headParts.pop()!; // Branch is always last, or the only one
 	const headOwner = headParts.shift() ?? base.owner; // The owner is first, or it's the same as the base
-	const headName = headParts.pop() ?? base.name; // The repo is first or middle, or it's the same as the base
+	const headName = base.name ?? headParts.pop(); // The repo is first or middle, or it's the same as the base
 
 	if (headParts.length > 0) {
 		throw new Error('Invalid compare URL format');
@@ -43,6 +43,6 @@ export default function parseCompareUrl(pathname: string): Comparison | undefine
 			repo: headRepo,
 			branch: headBranch,
 		},
-		isCrossRepo: headRepo !== base.nameWithOwner,
+		isCrossRepo: base.nameWithOwner !== headRepo,
 	};
 }
