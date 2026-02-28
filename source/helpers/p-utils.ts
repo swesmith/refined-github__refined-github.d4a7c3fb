@@ -58,12 +58,12 @@ export function pEveryFunction<
 	for (const item of iterable) {
 		const result = predicate(item as Element);
 		if (typeof result === 'boolean') {
+			promises.push(result);
+		} else {
 			if (!result) {
 				// Early sync return on the first falsy value
 				return false;
 			}
-		} else {
-			promises.push(result);
 		}
 	}
 
