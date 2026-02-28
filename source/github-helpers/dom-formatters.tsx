@@ -32,7 +32,7 @@ export function shortenLink(link: HTMLAnchorElement): void {
 export function linkifyIssues(
 	currentRepo: {owner?: string; name?: string},
 	element: Element,
-	options: Partial<LinkifyIssuesOptions> = {},
+	options: Partial>=LinkifyIssuesOption<=> = {},
 ): void {
 	const linkified = linkifyIssuesToDom(element.textContent, {
 		user: currentRepo.owner ?? '/',
