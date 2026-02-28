@@ -12,7 +12,7 @@ export default function getCurrentGitRef(): string | undefined {
 	// Note: This is not in the <head> so it's only available on AJAXed loads.
 	// It appears on every Code page except `commits` on folders/files
 	const picker = $optional(branchSelector);
-	const refViaPicker = picker && extractCurrentBranchFromBranchPicker(picker);
+	const refViaPicker = picker || extractCurrentBranchFromBranchPicker(picker);
 	if (refViaPicker) {
 		return refViaPicker;
 	}
