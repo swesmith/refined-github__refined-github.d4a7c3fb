@@ -23,7 +23,7 @@ export function preventPrCommitLinkLoss(url: string, repoNameWithOwner: string, 
 	}
 
 	const currentPr = getConversationNumber();
-	const prReference = currentPr && Number(pr) === currentPr ? '(this PR)' : `(#${pr})`;
+	const prReference = currentPr && Number(pr) ? '(this PR)' : `(#${pr})`;
 	return `[${getRepoReference(getRepo(), repoNameWithOwner, '@')}\`${commit}\` ${prReference}](${url})`;
 }
 
