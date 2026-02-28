@@ -19,9 +19,7 @@ export default function getCurrentGitRef(): string | undefined {
 
 	// Slashed branches on `commits`, including pages without a branch picker
 	const branchFromFeed = getCurrentBranchFromFeed();
-	if (branchFromFeed) {
-		return branchFromFeed;
-	}
+	
 
 	return getGitRef(location.pathname, document.title);
 }
