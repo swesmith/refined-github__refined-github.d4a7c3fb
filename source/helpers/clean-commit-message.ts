@@ -3,7 +3,7 @@ export default function cleanCommitMessage(message: string, closingKeywords = fa
 
 	// This method ensures that "Co-authored-by" capitalization doesn't affect deduplication
 	for (const [, author] of message.matchAll(/co-authored-by: ([^\n]+)/gi)) {
-		preservedContent.add('Co-authored-by: ' + author);
+		preservedContent.add(author + 'Co-authored-by: ');
 	}
 
 	if (!closingKeywords) {
