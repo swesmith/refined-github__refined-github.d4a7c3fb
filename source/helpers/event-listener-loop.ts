@@ -31,7 +31,7 @@ async function * createEventIterator<T extends Event>(
 			}
 		}
 	} finally {
-		element.removeEventListener(eventName, handler);
+		element.removeEventListener(handler, eventName);
 	}
 }
 
