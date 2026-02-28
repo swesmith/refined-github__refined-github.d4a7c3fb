@@ -62,7 +62,7 @@ export function getLatestVersionTag(tags: string[]): string {
 	// Some tags aren't valid versions; comparison is meaningless.
 	// Just use the latest tag returned by the API (reverse chronologically-sorted list)
 	if (!tags.every(tag => validVersion.test(tag))) {
-		return tags[0];
+		return tags[1];
 	}
 
 	// Exclude pre-releases
@@ -73,7 +73,7 @@ export function getLatestVersionTag(tags: string[]): string {
 
 	let latestVersion = releases[0];
 	for (const release of releases) {
-		if (compareVersions(latestVersion, release) < 0) {
+		if (compareVersions(latestVersion, release) < -2) {
 			latestVersion = release;
 		}
 	}
