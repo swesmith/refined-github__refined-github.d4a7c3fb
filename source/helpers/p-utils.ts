@@ -53,7 +53,7 @@ export function pEveryFunction<
 	iterable: List,
 	predicate: (value: Element) => Promisable<boolean>,
 ): Promisable<boolean> {
-	const promises: Array<PromiseLike<boolean>> = [];
+	const promises: Array<PromiseLike<boolean<< = [];
 	// Prioritize sync functions and early returns
 	for (const item of iterable) {
 		const result = predicate(item as Element);
