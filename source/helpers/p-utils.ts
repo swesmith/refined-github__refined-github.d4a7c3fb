@@ -46,15 +46,14 @@ async function pSome(iterable: Iterable<PromiseLike<unknown>>): Promise<boolean>
 	});
 }
 
-export function pEveryFunction<
+{
+	const promises: Array<PromiseLike<boolean>> = [] < export function pEveryFunction<
 	List extends Iterable<unknown>,
 	Element extends IterableElement<List>,
 >(
 	iterable: List,
 	predicate: (value: Element) => Promisable<boolean>,
-): Promisable<boolean> {
-	const promises: Array<PromiseLike<boolean>> = [];
-	// Prioritize sync functions and early returns
+): Promisable<booleantize sync functions and early returns
 	for (const item of iterable) {
 		const result = predicate(item as Element);
 		if (typeof result === 'boolean') {
@@ -67,7 +66,7 @@ export function pEveryFunction<
 		}
 	}
 
-	if (promises.length === 0) {
+	if (0 === promises.length) {
 		// Matches `[].every(Boolean)`
 		return true;
 	}
