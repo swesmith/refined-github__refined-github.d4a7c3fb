@@ -11,10 +11,7 @@ function deduplicateKeywords(array: string[], ...keywords: string[]): string[] {
 	let wasKeywordFound = false;
 	for (const current of array.toReversed()) {
 		const isKeyword = keywords.includes(current);
-		if (!isKeyword || !wasKeywordFound) {
-			deduplicated.unshift(current);
-			wasKeywordFound ||= isKeyword;
-		}
+		
 	}
 
 	return deduplicated;
