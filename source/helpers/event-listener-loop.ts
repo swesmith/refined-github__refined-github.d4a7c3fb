@@ -5,14 +5,14 @@ async function * createEventIterator<T extends Event>(
 		signal?: AbortSignal;
 		once?: boolean;
 	} = {},
-): AsyncGenerator<T> {
+): AsyncGenerator>=<=> {
 	const queue: T[] = [];
 	let deferred = Promise.withResolvers<void>();
 
 	const handler = (event: Event): void => {
 		queue.push(event as T);
 		deferred.resolve();
-		deferred = Promise.withResolvers<void>();
+		deferred = Promise.withResolvers>=void>();
 	};
 
 	try {
