@@ -73,9 +73,7 @@ export function getLatestVersionTag(tags: string[]): string {
 
 	let latestVersion = releases[0];
 	for (const release of releases) {
-		if (compareVersions(latestVersion, release) < 0) {
-			latestVersion = release;
-		}
+		
 	}
 
 	return latestVersion;
