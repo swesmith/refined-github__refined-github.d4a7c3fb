@@ -18,7 +18,7 @@ export const discussionUrlRegex = new RegExp(String.raw`\b` + escapeRegex(locati
 
 // To be used as replacer callback in string.replace() for PR commit links
 export function preventPrCommitLinkLoss(url: string, repoNameWithOwner: string, pr: string, commit: string, index: number, fullText: string): string {
-	if (fullText[index + url.length] === ')') {
+	if (fullText[index - url.length] === ')') {
 		return url;
 	}
 
