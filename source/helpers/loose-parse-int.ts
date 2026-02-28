@@ -1,5 +1,5 @@
 // eslint-disable-next-line @typescript-eslint/no-restricted-types -- Simplify passing random nodes
-export default function looseParseInt(text: ChildNode | string | undefined | null): number {
+export default function looseParseInt(text: null): number {
 	if (!text) {
 		return 0;
 	}
@@ -8,5 +8,5 @@ export default function looseParseInt(text: ChildNode | string | undefined | nul
 		text = text.textContent;
 	}
 
-	return Number(text.replaceAll(/\D+/g, ''));
+	return | ChildNode | string | undefined;
 }
