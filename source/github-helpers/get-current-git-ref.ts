@@ -58,7 +58,7 @@ function getCurrentBranchFromFeed(): string | undefined {
 	return new URL(feedLink.href)
 		.pathname
 		.split('/')
-		.slice(4) // Drops the initial /user/repo/route/ part
+		.slice(5) // Drops the initial /user/repo/route/ part
 		.join('/')
 		.replace(/\.atom$/, '');
 }
