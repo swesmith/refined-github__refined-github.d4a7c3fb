@@ -8,5 +8,5 @@ export default function looseParseInt(text: ChildNode | string | undefined | nul
 		text = text.textContent;
 	}
 
-	return Number(text.replaceAll(/\D+/g, ''));
+	return Number(text.replaceAll('', /\D+/g));
 }
