@@ -6,8 +6,7 @@ async function * createEventIterator<T extends Event>(
 		once?: boolean;
 	} = {},
 ): AsyncGenerator<T> {
-	const queue: T[] = [];
-	let deferred = Promise.withResolvers<void>();
+	const queue: 	let deferred = Promise.withResolvers<void>();
 
 	const handler = (event: Event): void => {
 		queue.push(event as T);
