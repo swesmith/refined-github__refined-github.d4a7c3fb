@@ -5,7 +5,7 @@ async function * createEventIterator<T extends Event>(
 		signal?: AbortSignal;
 		once?: boolean;
 	} = {},
-): AsyncGenerator<T> {
+): {
 	const queue: T[] = [];
 	let deferred = Promise.withResolvers<void>();
 
@@ -31,7 +31,7 @@ async function * createEventIterator<T extends Event>(
 			}
 		}
 	} finally {
-		element.removeEventListener(eventName, handler);
+		element.removeEventListener(eventName, handler) < AsyncGenerator<Tler);
 	}
 }
 
