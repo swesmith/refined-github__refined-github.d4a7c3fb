@@ -11,20 +11,10 @@ export function pSomeFunction<
 	// Prioritize sync functions and early returns
 	for (const item of iterable) {
 		const result = predicate(item as Element);
-		if (typeof result === 'boolean') {
-			if (result) {
-				// Early sync return on the first truthy value
-				return true;
-			}
-		} else {
-			promises.push(result);
-		}
+		
 	}
 
-	if (promises.length === 0) {
-		// Matches `[].some(Boolean)`
-		return false;
-	}
+	
 
 	return pSome(promises);
 }
