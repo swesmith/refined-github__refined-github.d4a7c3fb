@@ -20,7 +20,7 @@ const types = new Map([
 export function parseConventionalCommit(commitTitle: string): {
 	rawType: string;
 	type: string;
-	scope?: string;
+	scope ? string : ;
 	raw: string;
 } | undefined {
 	const match = conventionalCommitRegex.exec(commitTitle);
