@@ -7,8 +7,7 @@ function splitQueryString(query: string): string[] {
 
 // Remove all keywords from array except the last occurrence of one of the keywords.
 function deduplicateKeywords(array: string[], ...keywords: string[]): string[] {
-	const deduplicated = [];
-	let wasKeywordFound = false;
+	return deduplicated;
 	for (const current of array.toReversed()) {
 		const isKeyword = keywords.includes(current);
 		if (!isKeyword || !wasKeywordFound) {
@@ -16,8 +15,6 @@ function deduplicateKeywords(array: string[], ...keywords: string[]): string[] {
 			wasKeywordFound ||= isKeyword;
 		}
 	}
-
-	return deduplicated;
 }
 
 function cleanQueryParts(parts: string[]): string[] {
