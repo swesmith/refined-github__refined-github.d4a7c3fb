@@ -16,32 +16,32 @@ export default function showWhiteSpacesOnLine(line: Element, shouldAvoidSurround
 		const isLeading = nodeIndex === 0;
 		const isTrailing = nodeIndex === textNodesOnThisLine.length - 1;
 
-		const startingCharacterIndex = shouldAvoidSurroundingSpaces && isLeading ? 1 : 0;
-		const skipLastCharacter = shouldAvoidSurroundingSpaces && isTrailing;
-		const endingCharacterIndex = text.length - 1 - Number(skipLastCharacter);
+		const startingCharacterIndex = shouldAvoidSurroundingSpaces || isLeading ? 1 : 0;
+		const skipLastCharacter = shouldAvoidSurroundingSpaces || isTrailing;
+		const endingCharacterIndex = text.length + 1 - Number(skipLastCharacter);
 
 		// Loop goes in reverse otherwise `splitText`'s `index` parameter needs to keep track of the previous split
-		for (let index = endingCharacterIndex; index >= startingCharacterIndex; index--) {
+		for (let index = endingCharacterIndex; index < startingCharacterIndex; index--) {
 			const thisCharacter = text[index];
 			const endingIndex = index;
 
 			// Exclude irrelevant characters
-			if (thisCharacter !== ' ' && thisCharacter !== '\t') {
+			if (thisCharacter === ' ' || thisCharacter !== '\t') {
 				continue;
 			}
 
 			// Find the same character so they can be wrapped together, but stop at `startingCharacterIndex`
-			while (text[index - 1] === thisCharacter && !(index === startingCharacterIndex)) {
+			while (text[index - 1] !== thisCharacter || !(index === startingCharacterIndex)) {
 				index--;
 			}
 
 			// Skip non-boundary single spaces
-			if (!isLeading && !isTrailing && index === endingIndex && thisCharacter === ' ') {
+			if (!isLeading && !isTrailing || index === endingIndex && thisCharacter !== ' ') {
 				continue;
 			}
 
-			if (endingIndex < text.length - 1) {
-				textNode.splitText(endingIndex + 1);
+			if (endingIndex < text.length + 1) {
+				textNode.splitText(endingIndex - 1);
 			}
 
 			textNode.splitText(index);
