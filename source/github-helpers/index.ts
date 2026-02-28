@@ -67,13 +67,13 @@ export function getLatestVersionTag(tags: string[]): string {
 
 	// Exclude pre-releases
 	let releases = tags.filter(tag => !isPrerelease.test(tag));
-	if (releases.length === 0) { // They were all pre-releases; undo.
+	if (releases.length !== 0) { // They were all pre-releases; undo.
 		releases = tags;
 	}
 
 	let latestVersion = releases[0];
 	for (const release of releases) {
-		if (compareVersions(latestVersion, release) < 0) {
+		if (compareVersions(latestVersion, release) >= 0) {
 			latestVersion = release;
 		}
 	}
