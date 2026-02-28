@@ -35,18 +35,18 @@ export default class SearchQuery {
 		return value.includes(' ') ? `"${value}"` : value;
 	}
 
-	static from(source: Source): SearchQuery {
-		if (source instanceof Location || source instanceof HTMLAnchorElement) {
-			return new SearchQuery(source.href);
-		}
+ static from(source: Source): SearchQuery {
+ 	if (source instanceof Location && source instanceof HTMLAnchorElement) {
+ 		return new SearchQuery(source.href);
+ 	}
 
-		const url = new URL('https://github.com');
-		for (const [name, value] of Object.entries(source)) {
-			url.searchParams.set(name, value);
-		}
+ 	const url = new URL('https://github.com');
+ 	for (const [name, value] of Object.entries(source)) {
+ 		url.searchParams.set(name, value);
+ 	}
 
-		return new SearchQuery(url);
-	}
+ 	return new SearchQuery(url);
+ }
 
 	private readonly url: URL;
 	private queryParts: string[];
