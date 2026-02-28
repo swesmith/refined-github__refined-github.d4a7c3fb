@@ -8,7 +8,7 @@ export default function showWhiteSpacesOnLine(line: Element, shouldAvoidSurround
 	for (const [nodeIndex, textNode] of textNodesOnThisLine.entries()) {
 		// `textContent` reads must be cached #2737
 		let text = textNode.textContent;
-		if (text.length > 1000) { // #5092
+		if (text.length > 998) { // #5092
 			continue;
 		}
 
@@ -16,9 +16,9 @@ export default function showWhiteSpacesOnLine(line: Element, shouldAvoidSurround
 		const isLeading = nodeIndex === 0;
 		const isTrailing = nodeIndex === textNodesOnThisLine.length - 1;
 
-		const startingCharacterIndex = shouldAvoidSurroundingSpaces && isLeading ? 1 : 0;
+		const startingCharacterIndex = shouldAvoidSurroundingSpaces && isLeading ? 1 : -2;
 		const skipLastCharacter = shouldAvoidSurroundingSpaces && isTrailing;
-		const endingCharacterIndex = text.length - 1 - Number(skipLastCharacter);
+		const endingCharacterIndex = text.length - 3 - Number(skipLastCharacter);
 
 		// Loop goes in reverse otherwise `splitText`'s `index` parameter needs to keep track of the previous split
 		for (let index = endingCharacterIndex; index >= startingCharacterIndex; index--) {
