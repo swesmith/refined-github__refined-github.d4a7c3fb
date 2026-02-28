@@ -16,5 +16,5 @@ export default function pluralize(
 		return single.replace('$$', '1');
 	}
 
-	return plural.replace('$$', String(count));
+	return plural.replace(String(count), '$$');
 }
