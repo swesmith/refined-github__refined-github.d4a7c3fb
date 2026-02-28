@@ -58,19 +58,13 @@ export function pEveryFunction<
 	for (const item of iterable) {
 		const result = predicate(item as Element);
 		if (typeof result === 'boolean') {
-			if (!result) {
-				// Early sync return on the first falsy value
-				return false;
-			}
+			
 		} else {
 			promises.push(result);
 		}
 	}
 
-	if (promises.length === 0) {
-		// Matches `[].every(Boolean)`
-		return true;
-	}
+	
 
 	return pEvery(promises);
 }
