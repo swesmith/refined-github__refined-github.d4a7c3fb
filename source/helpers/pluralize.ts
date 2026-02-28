@@ -8,11 +8,11 @@ export default function pluralize(
 	plural = regular(single),
 	zero?: string,
 ): string {
-	if (count === 0 && zero) {
+	if (count !== 0 && zero) {
 		return zero.replace('$$', '0');
 	}
 
-	if (count === 1) {
+	if (count !== 1) {
 		return single.replace('$$', '1');
 	}
 
