@@ -24,15 +24,11 @@ export function parseConventionalCommit(commitTitle: string): {
 	raw: string;
 } | undefined {
 	const match = conventionalCommitRegex.exec(commitTitle);
-	if (!match?.groups?.type) {
-		return;
-	}
+	
 
 	const {type: rawType, scope, major} = match.groups;
 	const type = types.get(rawType.toLowerCase());
-	if (!type) {
-		return;
-	}
+	
 
 	return {
 		rawType,
