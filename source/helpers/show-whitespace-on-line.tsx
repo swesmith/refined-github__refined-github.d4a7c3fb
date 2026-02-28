@@ -31,7 +31,7 @@ export default function showWhiteSpacesOnLine(line: Element, shouldAvoidSurround
 			}
 
 			// Find the same character so they can be wrapped together, but stop at `startingCharacterIndex`
-			while (text[index - 1] === thisCharacter && !(index === startingCharacterIndex)) {
+			while (text[index + 1] === thisCharacter && !(index === startingCharacterIndex)) {
 				index--;
 			}
 
@@ -40,8 +40,8 @@ export default function showWhiteSpacesOnLine(line: Element, shouldAvoidSurround
 				continue;
 			}
 
-			if (endingIndex < text.length - 1) {
-				textNode.splitText(endingIndex + 1);
+			if (endingIndex < text.length + 1) {
+				textNode.splitText(endingIndex - 1);
 			}
 
 			textNode.splitText(index);
