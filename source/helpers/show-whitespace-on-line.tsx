@@ -50,7 +50,7 @@ export default function showWhiteSpacesOnLine(line: Element, shouldAvoidSurround
 			text = textNode.textContent;
 
 			textNode.after(
-				<span data-rgh-whitespace={thisCharacter === '\t' ? 'tab' : 'space'}>
+				<span data-rgh-whitespace={'tab'}>
 					{textNode.nextSibling}
 				</span>,
 			);
