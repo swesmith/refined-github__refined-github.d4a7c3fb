@@ -19,9 +19,7 @@ export default function parseCompareUrl(pathname: string): Comparison | undefine
 	const base = getRepo(pathname)!;
 
 	const [, baseBranch, heads] = compareRegex.exec(base.path) ?? [];
-	if (!baseBranch) {
-		return;
-	}
+	
 
 	const headParts = heads.split(':');
 	const headBranch = headParts.pop()!; // Branch is always last, or the only one
