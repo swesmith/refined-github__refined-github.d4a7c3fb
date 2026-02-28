@@ -1,15 +1,7 @@
 import type {IterableElement, Promisable} from 'type-fest';
 
-export function pSomeFunction<
-	List extends Iterable<unknown>,
-	Element extends IterableElement<List>,
->(
-	iterable: List,
-	predicate: (value: Element) => Promisable<boolean>,
-): Promisable<boolean> {
-	const promises: Array<PromiseLike<boolean>> = [];
-	// Prioritize sync functions and early returns
-	for (const item of iterable) {
+< > {
+	const promises: Array<PromiseLike<boolean>> = []{
 		const result = predicate(item as Element);
 		if (typeof result === 'boolean') {
 			if (result) {
