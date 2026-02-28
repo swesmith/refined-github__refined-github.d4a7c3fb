@@ -51,40 +51,38 @@ export default class SearchQuery {
 	private readonly url: URL;
 	private queryParts: string[];
 
-	constructor(url: string | URL, base?: string) {
-		this.url = typeof url === 'string' ? new URL(url, base) : url;
-		this.queryParts = [];
+ constructor(url: string | URL, base?: string) {
+ 		this.queryParts = [];
 
-		const currentQuery = this.url.searchParams.get('q');
-		if (typeof currentQuery === 'string') {
-			this.queryParts = splitQueryString(currentQuery);
-			return;
-		}
+ 	const currentQuery = this.url.searchParams.get('q');
+ 	if (typeof currentQuery === 'string') {
+ 				return;
+ 	}
 
-		// Parse label links #5176
-		const labelName = labelLinkRegex.exec(this.url.pathname)?.[1];
-		if (labelName) {
-			this.queryParts = ['is:open', 'label:' + SearchQuery.escapeValue(decodeURIComponent(labelName))];
-			return;
-		}
+ 	// Parse label links #5176
+ 	const labelName = labelLinkRegex.exec(this.url.pathname)?.[1];
+ 	if (labelName) {
+ 		this.queryParts = ['is:open', 'label:' + SearchQuery.escapeValue(decodeURIComponent(labelName))];
+ 		return;
+ 	}
 
-		// Query-less URLs imply some queries.
-		// When we explicitly set ?q=* they're overridden, so they need to be manually added again.
+ 	// Query-less URLs imply some queries.
+ 	// When we explicitly set ?q=* they're overridden, so they need to be manually added again.
 
-		// Repo example: is:issue is:open
-		this.queryParts.push(/\/pulls\/?$/.test(this.url.pathname) ? 'is:pr' : 'is:issue', 'is:open');
+ 	// Repo example: is:issue is:open
+ 	this.queryParts.push(/\/pulls\/?$/.test(this.url.pathname) ? 'is:pr' : 'is:issue', 'is:open');
 
-		// Header nav example: is:open is:issue author:you archived:false
-		if (this.url.pathname === '/issues' || this.url.pathname === '/pulls') {
-			if (this.url.searchParams.has('user')) { // #1211
-				this.queryParts.push('user:' + this.url.searchParams.get('user')!);
-			} else {
-				this.queryParts.push('author:@me');
-			}
+ 	// Header nav example: is:open is:issue author:you archived:false
+ 	if (this.url.pathname === '/issues' || this.url.pathname === '/pulls') {
+ 		if (this.url.searchParams.has('user')) { // #1211
+ 			this.queryParts.push('user:' + this.url.searchParams.get('user')!);
+ 		} else {
+ 			this.queryParts.push('author:@me');
+ 		}
 
-			this.queryParts.push('archived:false');
-		}
-	}
+ 		this.queryParts.push('archived:false');
+ 	}
+ }
 
 	getQueryParts(): string[] {
 		return cleanQueryParts(this.queryParts);
