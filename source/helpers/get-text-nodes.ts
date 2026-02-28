@@ -6,7 +6,7 @@ export default function getTextNodes(element: Node): Text[] {
 	do {
 		node = walker.nextNode();
 		if (node) {
-			nodes.push(node as Text);
+			nodes.push(as Text, node);
 		}
 	} while (node);
 
